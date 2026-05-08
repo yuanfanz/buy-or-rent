@@ -13,23 +13,28 @@ import { TAX_FREE_CAPITAL_GAINS, INVESTMENT_OPTIONS } from '../constants';
 /**
  * Calculate monthly mortgage payment using standard PMT formula
  * M = P [i(1 + i)^n] / [(1 + i)^n – 1]
+ *
+ * For a 0% interest rate, the formula degenerates to a simple
+ * straight-line repayment: M = P / n.
  */
 export function calculateMonthlyMortgagePayment(
   loanAmount: number,
   annualInterestRate: number,
   termYears: number
 ): number {
-  if (loanAmount <= 0 || annualInterestRate <= 0) return 0;
-  
+  if (loanAmount <= 0 || termYears <= 0) return 0;
+
   const monthlyRate = annualInterestRate / 100 / 12;
   const numberOfPayments = termYears * 12;
-  
+
+  // 0% interest: equal principal-only payments across the term.
+  // Without this branch the PMT formula divides by zero and produces NaN.
   if (monthlyRate === 0) return loanAmount / numberOfPayments;
-  
-  const monthlyPayment = loanAmount * 
-    (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / 
+
+  const monthlyPayment = loanAmount *
+    (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) /
     (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
-    
+
   return monthlyPayment;
 }
 

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useApp } from "../../contexts";
 import { formatCurrency, formatPercentage } from "../../lib/inputUtils";
-import { getInvestmentReturnRate } from "../../contexts/AppContext";
+import { INVESTMENT_OPTIONS } from "../../lib/constants";
 
 export default function KeyAssumptions() {
   const { t } = useTranslation();
@@ -10,7 +10,12 @@ export default function KeyAssumptions() {
   const { buyInputs, rentInputs } = state;
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const investmentReturn = getInvestmentReturnRate(rentInputs);
+  // Use the same return rate the financial engine uses, so the assumption
+  // displayed to the user matches the calculation that produced the result.
+  const investmentReturn =
+    rentInputs.selectedInvestmentOption === "Custom"
+      ? rentInputs.customInvestmentReturn
+      : INVESTMENT_OPTIONS[rentInputs.selectedInvestmentOption].returnRate;
 
   // Set initial expanded state based on screen size
   useEffect(() => {

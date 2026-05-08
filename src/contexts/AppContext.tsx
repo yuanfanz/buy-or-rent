@@ -125,16 +125,6 @@ const initialState: AppState = {
   isCalculationValid: false,
 };
 
-// Helper function to get investment return rate
-export const getInvestmentReturnRate = (inputs: RentInputs): number => {
-  const rates: Record<InvestmentOption, number> = {
-    SPY: 12.5,
-    QQQ: 16.5,
-    Custom: inputs.customInvestmentReturn,
-  };
-  return rates[inputs.selectedInvestmentOption];
-};
-
 // Helper function to get tax-free capital gain amount
 export const getTaxFreeCapitalGainAmount = (filingStatus: FilingStatus): number => {
   const amounts: Record<FilingStatus, number> = {
