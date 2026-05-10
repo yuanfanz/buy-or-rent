@@ -55,16 +55,6 @@ export default function Header({ currentLanguage = "en", onLanguageChange }: Hea
             </div>
           </div>
 
-          {/* GitHub Link */}
-          <a
-            href="https://github.com/zebangeth/rent-or-buy.homes"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-dark-800 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-dark-700 transition flex items-center focus:outline-none"
-            aria-label={t('header.githubTitle')}
-          >
-            <i className="fab fa-github mr-1" aria-hidden="true"></i> {t('header.github')}
-          </a>
         </div>
       </div>
       <p className="text-dark-500 max-w-2xl text-sm sm:text-base">{t('header.description')}</p>
